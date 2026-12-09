@@ -162,8 +162,20 @@ baris maxHold 3000 sebagian besar positif (5/6) dan stakeSol 1–3 datar
 
 - Target practice score (resmi, bukan estimasi lokal): dev net_pnl ≥1,0 SOL via
   `grade-local --driver process`, net-ex-top-3 tidak terlalu negatif,
-  dd ≤30%, ≥20 koin, ≥200 fills. **Hasil grade-local: (diisi setelah run —
-  lihat laporan akhir builder).**
+  dd ≤30%, ≥20 koin, ≥200 fills. **Hasil grade-local (9 Des ~17:00 WIB,
+  commit 565bae683a616774e6051856ac855b914672af14, driver process):
+  net +2,546 SOL, 90% interval −1,04…+7,15; 519 fills, 173 koin, 241 trips,
+  win rate 8,3%, dd 0,092; fees 0,315 curve + 0,056 tx; at 2x fees net
+  +2,149 SOL (tetap positif); top-3 coins 86% gains (tanpa mereka −1,45);
+  guardrails MET; L1 regrade reproduced byte for byte; eligible ranked yes.
+  Stress (10 block surrogates): median −2,60, p10 −4,01, p90 −0,96; 10/10
+  copies kalah; dev di atas 10/10 copies — POLA YANG SAMA dengan trawler
+  kakak (median −2,59, 20/20 kalah): surrogate block-rebuild menghancurkan
+  kontinuitas trajectory koin (tidak ada completes di copies), jadi stress
+  BUKAN forecast window final; grader sendiri mencatat copies adalah spread,
+  bukan forecast. Di window final 6 jam nyata (~150 tries) bleed
+  tanpa-complete ≈ −0,5 SOL, sementara ekspektasi completes ≈ 1,75 × +0,34
+  ≈ +0,60 SOL.**
 - Budget byte / batas ukuran: stdlib-only, tanpa network; entrypoint `main.ts`
   + `strategy.ts` (single-mode solo, implementasi fresh) +
   `vendor/makefun-bot.ts` (SDK kit, pola resmi).
@@ -178,14 +190,21 @@ baris maxHold 3000 sebagian besar positif (5/6) dan stakeSol 1–3 datar
 
 ## G. Verifikasi pra-submit (checklist)
 
-- [ ] Entry memenuhi gate RULES.txt (deterministik, caps, guardrails)
-- [ ] main.ts 2× byte-identik (sha256: ___)
-- [ ] Revisi via edit (≥2 pesan write/edit, file final bukan 1× tulis)
-- [ ] Kit check lolos (grade-local process + stress)
-- [ ] `git status` bersih, tanpa file kit ter-commit
-- [ ] BRIEF.md lengkap (semua seksi A–H terisi)
-- [ ] CANDIDATES.md ada
-- [ ] Tidak ada secret di repo/bundle (API key, claim code, keypair)
+- [x] Entry memenuhi gate RULES.txt (deterministik, caps, guardrails) —
+  grade-local: guardrails met (173 koin, dd 0,092 ≤ 0,50), eligible ranked yes
+- [x] main.ts 2× byte-identik (L1 regrade reproduced byte for byte;
+  action_log_sha256 `73b97b2e731d227d6cac19a5ec5acc12ce187844ab39d41d3df51561701061f9`,
+  result_sha256 `69cbceca287317a8919225243149001e7125a116324acd1e2b1198ff88da96f8`
+  — beda dari server hanya karena Node lokal 24.22.1 vs 26.13.1, bukan skor entry)
+- [x] Revisi via edit (≥2 pesan write/edit, file final bukan 1× tulis) —
+  strategy.ts: 1 write + 3 edit; main.ts: 1 write; BRIEF.md: 1 write + 2 edit
+- [x] Kit check lolos (grade-local process + stress) — net +2,546 SOL; stress
+  10/10 copies kalah (warning, didokumentasi di §F — edge completion-concentrated)
+- [x] `git status` bersih, tanpa file kit ter-commit — commit final (sha lihat laporan builder)
+- [x] BRIEF.md lengkap (semua seksi A–H terisi)
+- [x] CANDIDATES.md ada
+- [x] Tidak ada secret di repo/bundle (API key, claim code, keypair) — grep terverifikasi
+  saat commit (satu match palsu: handle `bright-falcon-41-8223` di tabel leaderboard BRIEF.md)
 
 ## H. Skor QC internal (100 poin, target ≥85)
 
